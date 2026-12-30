@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1F6865" />
-  <meta name="description" content="2027 元旦潮州 3 日自驾慢游路线导览：交互式高德底图、一键跳转高德导航、候补店铺清单与离线查看，免登录直接使用。" />
-  <title>潮州 3 日慢游路线导览（1/1–1/3）</title>
+  <meta name="theme-color" content="#536B80" />
+  <meta name="description" content="2027 元旦潮州 3 日自驾慢游路线导览（英短蓝猫像素主题）：交互式高德底图、一键跳转高德导航、候补店铺清单与离线查看，免登录直接使用。" />
+  <title>潮州 3 日慢游路线导览（1/1–1/3）· 蓝猫陪伴版</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
   <link rel="apple-touch-icon" href="./icons/icon.svg" />
@@ -17,8 +17,16 @@
     <div class="header-inner">
       <div class="header-top">
         <div class="brand-group">
-          <h1 class="app-title">潮州 3 日慢游</h1>
-          <p class="app-subtitle">2027 元旦（1/1–1/3）· 5 人自驾 · 丽枫酒店人民广场店</p>
+          <div class="cat-mascot-wrap">
+            <button type="button" class="cat-mascot-btn" id="cat-mascot-btn" aria-label="点蓝猫看行程小提醒" title="点我听蓝猫说一句">
+              <span id="cat-mascot-slot" aria-hidden="true"></span>
+            </button>
+            <span class="cat-speech" id="cat-speech" role="status" aria-live="polite"></span>
+          </div>
+          <div class="brand-text">
+            <h1 class="app-title">潮州 3 日慢游</h1>
+            <p class="app-subtitle">2027 元旦（1/1–1/3）· 5 人自驾 · 丽枫酒店人民广场店</p>
+          </div>
         </div>
         <div class="header-actions">
           <span class="status-dot" id="network-status" data-online="true">在线</span>
@@ -30,24 +38,26 @@
 
       <div class="tablist" role="tablist" aria-label="行程日期切换" id="day-tablist">
         <button type="button" class="tab-btn" role="tab" id="tab-all" data-day="all" aria-selected="true" tabindex="0">
+          <span class="tab-icon" data-px-icon="catFace" aria-hidden="true"></span>
           <span>全部</span>
         </button>
         <button type="button" class="tab-btn" role="tab" id="tab-1" data-day="1" aria-selected="false" tabindex="-1">
-          <span class="tab-dot" aria-hidden="true"></span>
+          <span class="tab-icon" data-px-icon="paw" aria-hidden="true"></span>
           <span>Day 1</span>
           <span class="tab-date">1/1 牛肉锅</span>
         </button>
         <button type="button" class="tab-btn" role="tab" id="tab-2" data-day="2" aria-selected="false" tabindex="-1">
-          <span class="tab-dot" aria-hidden="true"></span>
+          <span class="tab-icon" data-px-icon="catLoaf" aria-hidden="true"></span>
           <span>Day 2</span>
           <span class="tab-date">1/2 卤水锅</span>
         </button>
         <button type="button" class="tab-btn" role="tab" id="tab-3" data-day="3" aria-selected="false" tabindex="-1">
-          <span class="tab-dot" aria-hidden="true"></span>
+          <span class="tab-icon" data-px-icon="fish" aria-hidden="true"></span>
           <span>Day 3</span>
           <span class="tab-date">1/3 返程</span>
         </button>
         <button type="button" class="tab-btn" role="tab" id="tab-info" data-day="info" aria-selected="false" tabindex="-1">
+          <span class="tab-icon" data-px-icon="redBook" aria-hidden="true"></span>
           <span>出行贴士</span>
         </button>
       </div>
@@ -68,9 +78,9 @@
       <div id="map-fallback-note" class="map-fallback-note" hidden>当前展示离线方位简图</div>
       <button type="button" class="map-fit-btn" id="map-fit-btn">重置视野</button>
       <div class="map-legend" aria-hidden="true">
-        <span class="legend-item"><span class="legend-line" style="border-top-color:#B24333"></span>D1</span>
-        <span class="legend-item"><span class="legend-line" style="border-top-color:#1F6865"></span>D2</span>
-        <span class="legend-item"><span class="legend-line" style="border-top-color:#8C6126"></span>D3</span>
+        <span class="legend-item"><span class="legend-line" style="border-top-color:#A6323B"></span>D1</span>
+        <span class="legend-item"><span class="legend-line" style="border-top-color:#536B80"></span>D2</span>
+        <span class="legend-item"><span class="legend-line" style="border-top-color:#B67B1E"></span>D3</span>
         <span class="legend-item"><span class="legend-line is-walk"></span>步行</span>
       </div>
     </section>

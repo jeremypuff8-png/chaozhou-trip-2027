@@ -17,13 +17,17 @@ import {
   getNavActionLabel,
   isWeChatBrowser
 } from './nav-links.js';
+import { CAT_LINES, getPixelIcon } from './pixel-icons.js';
 
 const DAY_COLORS = {
-  0: '#2B2E29',
-  1: '#B24333',
-  2: '#1F6865',
-  3: '#8C6126'
+  0: '#4F5A66',
+  1: '#A6323B',
+  2: '#536B80',
+  3: '#B67B1E'
 };
+
+let catLineIdx = 0;
+let catSpeechTimer = null;
 
 const state = {
   trip: null,
@@ -114,7 +118,7 @@ function buildCopyMarkup(targetId, label, compact = false) {
 
 function buildStopCard(stop, scopeKey, isHotel = false) {
   const color = isHotel ? DAY_COLORS[0] : DAY_COLORS[stop.day] || DAY_COLORS[2];
-  const seqLabel = isHotel ? '住' : String(stop.seq);
+  const seqLabel = isHotel ? getPixelIcon('catFace', 24) : String(stop.seq);
   const addrId = `addr-${scopeKey}-${stop.id}`;
   const navUrl = buildAmapNavUrl(stop);
   const navLabel = getNavActionLabel(stop);
@@ -605,7 +609,34 @@ function bindEvents() {
   });
 }
 
+function mountPixelTheme() {
+  const mascotSlot = document.getElementById('cat-mascot-slot');
+  if (mascotSlot) {
+    mascotSlot.innerHTML = getPixelIcon('catGuardBook', 32);
+  }
+  for (const el of document.querySelectorAll('[data-px-icon]')) {
+    const name = el.getAttribute('data-px-icon');
+    el.innerHTML = getPixelIcon(name, 16);
+  }
+
+  const mascotBtn = document.getElementById('cat-mascot-btn');
+  const speech = document.getElementById('cat-speech');
+  if (mascotBtn && speech) {
+    mascotBtn.addEventListener('click', () => {
+      clearTimeout(catSpeechTimer);
+      const line = CAT_LINES[catLineIdx % CAT_LINES.length];
+      catLineIdx += 1;
+      speech.textContent = line;
+      speech.dataset.open = 'true';
+      catSpeechTimer = setTimeout(() => {
+        speech.dataset.open = 'false';
+      }, 3600);
+    });
+  }
+}
+
 async function bootstrap() {
+  mountPixelTheme();
   updateOnlineBadge();
   setupCopyHandlers();
   setupTabScrollFades();

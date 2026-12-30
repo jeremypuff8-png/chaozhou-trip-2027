@@ -5,7 +5,7 @@
  * - 行程数据 data/trip.json：优先缓存并后台更新（stale-while-revalidate）
  * - 高德公开瓦片：访问过的区域自动留存（上限 240 张），离线未命中时静默失败交由 SVG 简图接管
  */
-const CACHE_VERSION = 'cz-trip-v2';
+const CACHE_VERSION = 'cz-trip-v3';
 const TILE_CACHE = 'cz-tiles-v1';
 const MAX_TILES = 240;
 
@@ -23,6 +23,7 @@ const APP_SHELL = [
   './js/map-adapter.js',
   './js/nav-links.js',
   './js/offline-map.js',
+  './js/pixel-icons.js',
   './data/trip.json'
 ];
 

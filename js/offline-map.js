@@ -3,12 +3,13 @@
  * 当断网且地图瓦片未缓存时自动接管，也支持用户手动切换查看全局拓扑关系。
  */
 import { getGcj02 } from './coord.js';
+import { getPixelIcon } from './pixel-icons.js';
 
 const DAY_COLORS = {
-  0: '#2B2E29',
-  1: '#B24333',
-  2: '#1F6865',
-  3: '#8C6126'
+  0: '#4F5A66',
+  1: '#A6323B',
+  2: '#536B80',
+  3: '#B67B1E'
 };
 
 // 韩江大致流经坐标（GCJ-02 粗略轮廓，仅作离线空间方位参照）
@@ -76,7 +77,7 @@ export function renderOfflineSchematic(container, trip, activeDay, selectedId, o
   ];
 
   // 背景与韩江参照带
-  svg.appendChild(createSvgEl('rect', { x: 0, y: 0, width, height, fill: '#F0EDE6' }));
+  svg.appendChild(createSvgEl('rect', { x: 0, y: 0, width, height, fill: '#ECE9E2' }));
 
   const riverPts = HAN_RIVER_GCJ02.map(project);
   const riverD = riverPts
@@ -86,7 +87,7 @@ export function renderOfflineSchematic(container, trip, activeDay, selectedId, o
     createSvgEl('path', {
       d: riverD,
       fill: 'none',
-      stroke: '#C9DFDE',
+      stroke: '#CBD7E2',
       'stroke-width': 26,
       'stroke-linecap': 'round',
       'stroke-linejoin': 'round'
@@ -98,7 +99,7 @@ export function renderOfflineSchematic(container, trip, activeDay, selectedId, o
   const ancientLbl = createSvgEl('text', {
     x: gcX - 18,
     y: gcY - 12,
-    fill: '#78766E',
+    fill: '#6F767E',
     'font-size': 12,
     'font-weight': 600,
     'text-anchor': 'middle'
@@ -111,7 +112,7 @@ export function renderOfflineSchematic(container, trip, activeDay, selectedId, o
     const rLbl = createSvgEl('text', {
       x: riverLabelPos[0] + 20,
       y: riverLabelPos[1] + 4,
-      fill: '#1F6865',
+      fill: '#536B80',
       'font-size': 12,
       'font-weight': 600
     });
@@ -211,16 +212,30 @@ export function renderOfflineSchematic(container, trip, activeDay, selectedId, o
       })
     );
 
-    const txt = createSvgEl('text', {
-      x,
-      y: y + 4,
-      fill: '#FFFFFF',
-      'font-size': isHotel ? 11 : 12,
-      'font-weight': 700,
-      'text-anchor': 'middle'
-    });
-    txt.textContent = isHotel ? '住' : String(stop.seq);
-    g.appendChild(txt);
+    if (isHotel) {
+      const faceData = getPixelIcon('catFace', 20);
+      const faceMatch = faceData.match(/<svg[^>]*>([\s\S]*?)<\/svg>/);
+      if (faceMatch) {
+        const iconG = createSvgEl('g', {
+          transform: `translate(${x - 10}, ${y - 10}) scale(1.25)`,
+          'shape-rendering': 'crispEdges',
+          'aria-hidden': 'true'
+        });
+        iconG.innerHTML = faceMatch[1];
+        g.appendChild(iconG);
+      }
+    } else {
+      const txt = createSvgEl('text', {
+        x,
+        y: y + 4,
+        fill: '#FFFFFF',
+        'font-size': 12,
+        'font-weight': 700,
+        'text-anchor': 'middle'
+      });
+      txt.textContent = String(stop.seq);
+      g.appendChild(txt);
+    }
 
     if (active && (isHotel || isSelected || activeDay !== 'all')) {
       let ly = y - r - 7;
@@ -255,15 +270,36 @@ export function renderOfflineSchematic(container, trip, activeDay, selectedId, o
     svg.appendChild(g);
   }
 
-  // 右下角比例与状态提示
+  // 右下角比例与像素蓝猫陪看提示
+  const loafData = getPixelIcon('catLoaf', 28);
+  const loafMatch = loafData.match(/<svg[^>]*>([\s\S]*?)<\/svg>/);
+  if (loafMatch) {
+    const catG = createSvgEl('g', {
+      transform: `translate(18, ${height - 44}) scale(2.1)`,
+      'shape-rendering': 'crispEdges',
+      'aria-hidden': 'true'
+    });
+    catG.innerHTML = loafMatch[1];
+    svg.appendChild(catG);
+  }
+  const catLbl = createSvgEl('text', {
+    x: 52,
+    y: height - 16,
+    fill: '#5B626A',
+    'font-size': 11.5,
+    'font-weight': 500
+  });
+  catLbl.textContent = '蓝猫陪看离线图';
+  svg.appendChild(catLbl);
+
   const hint = createSvgEl('text', {
     x: width - 16,
     y: height - 14,
-    fill: '#6E6D66',
+    fill: '#5B626A',
     'font-size': 12,
     'text-anchor': 'end'
   });
-  hint.textContent = '离线方位简图 · 实线驾车/打车 · 虚线步行 · ↑ 北';
+  hint.textContent = '实线驾车/打车 · 虚线步行 · ↑ 北';
   svg.appendChild(hint);
 
   container.appendChild(svg);

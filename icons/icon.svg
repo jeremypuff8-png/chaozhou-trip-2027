@@ -1,7 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="潮州慢游">
-  <rect width="128" height="128" rx="28" fill="#1F6865"/>
-  <!-- 简化的潮州牌坊屋檐与立柱意象 -->
-  <path d="M26 46h76M36 34h56M48 46v46M80 46v46M34 92h60" fill="none" stroke="#F6F4EF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M22 46l14-12h56l14 12" fill="none" stroke="#F6F4EF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="64" cy="68" r="8" fill="#B24333"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="潮州蓝猫慢游">
+  <!-- 背景圆角方块（暖燕麦米底色） -->
+  <rect width="16" height="16" rx="3" fill="#F4F1EC"/>
+  <!-- 像素风英短蓝猫头像（取自用户照片：雾霾蓝灰毛色 + 蜂蜜琥珀圆眼 + 红本本一角） -->
+  <!-- 左耳 & 右耳 -->
+  <rect x="2" y="1" width="2" height="1" fill="#3E4349"/>
+  <rect x="12" y="1" width="2" height="1" fill="#3E4349"/>
+  <rect x="1" y="2" width="1" height="4" fill="#3E4349"/>
+  <rect x="14" y="2" width="1" height="4" fill="#3E4349"/>
+  <rect x="2" y="2" width="1" height="2" fill="#9AA5B0"/>
+  <rect x="3" y="2" width="1" height="2" fill="#CFA19F"/>
+  <rect x="12" y="2" width="1" height="2" fill="#CFA19F"/>
+  <rect x="13" y="2" width="1" height="2" fill="#9AA5B0"/>
+  <rect x="4" y="2" width="1" height="1" fill="#3E4349"/>
+  <rect x="11" y="2" width="1" height="1" fill="#3E4349"/>
+  <rect x="5" y="3" width="6" height="1" fill="#3E4349"/>
+  <!-- 脸颊与额头蓝灰短绒 -->
+  <rect x="2" y="4" width="12" height="6" fill="#9AA5B0"/>
+  <rect x="1" y="5" width="1" height="5" fill="#3E4349"/>
+  <rect x="14" y="5" width="1" height="5" fill="#3E4349"/>
+  <rect x="2" y="10" width="1" height="2" fill="#3E4349"/>
+  <rect x="13" y="10" width="1" height="2" fill="#3E4349"/>
+  <rect x="3" y="10" width="10" height="2" fill="#C8CFD6"/>
+  <rect x="3" y="12" width="10" height="1" fill="#5F6973"/>
+  <!-- 头顶阴影毛色 -->
+  <rect x="4" y="4" width="8" height="1" fill="#7E8A96"/>
+  <rect x="5" y="5" width="2" height="1" fill="#7E8A96"/>
+  <rect x="9" y="5" width="2" height="1" fill="#7E8A96"/>
+  <!-- 蜂蜜琥珀大圆眼 -->
+  <rect x="3" y="6" width="3" height="3" fill="#C7871F"/>
+  <rect x="10" y="6" width="3" height="3" fill="#C7871F"/>
+  <rect x="3" y="6" width="1" height="1" fill="#E8B84E"/>
+  <rect x="10" y="6" width="1" height="1" fill="#E8B84E"/>
+  <rect x="4" y="6" width="2" height="2" fill="#231F1D"/>
+  <rect x="11" y="6" width="2" height="2" fill="#231F1D"/>
+  <rect x="4" y="6" width="1" height="1" fill="#FFFFFF"/>
+  <rect x="11" y="6" width="1" height="1" fill="#FFFFFF"/>
+  <!-- 粉灰小鼻头 & 浅银灰口套 -->
+  <rect x="6" y="9" width="4" height="1" fill="#C8CFD6"/>
+  <rect x="7" y="9" width="2" height="1" fill="#7C5E5C"/>
+  <rect x="7" y="10" width="2" height="1" fill="#CFA19F"/>
+  <!-- 底部小红本本一角（呼应照片里守护结婚证的萌感） -->
+  <rect x="3" y="13" width="10" height="2" fill="#A6323B"/>
+  <rect x="7" y="13" width="2" height="1" fill="#E8B84E"/>
+  <rect x="2" y="13" width="1" height="2" fill="#3E4349"/>
+  <rect x="13" y="13" width="1" height="2" fill="#3E4349"/>
+  <rect x="3" y="15" width="10" height="1" fill="#3E4349"/>
 </svg>

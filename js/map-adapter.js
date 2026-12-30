@@ -13,19 +13,25 @@
  * 预留升级：AmapJSAPIAdapter（填入 config.js 的 amapJsApi.key 后无缝切换官方矢量底图）
  */
 import { getGcj02 } from './coord.js';
+import { getPixelIcon } from './pixel-icons.js';
 
 const DAY_COLORS = {
-  0: '#2B2E29',
-  1: '#B24333',
-  2: '#1F6865',
-  3: '#8C6126'
+  0: '#4F5A66',
+  1: '#A6323B',
+  2: '#536B80',
+  3: '#B67B1E'
 };
 
 function createPinHtml(label, color, isHotel, isSelected) {
-  const size = isHotel ? 34 : 28;
-  const ring = isSelected ? `box-shadow:0 0 0 3px #1E201D,0 3px 10px rgba(30,32,29,0.28);` : `box-shadow:0 2px 6px rgba(30,32,29,0.24);`;
-  const border = isSelected ? '2px solid #FFFFFF' : '2px solid #FFFFFF';
-  return `<div class="cz-pin ${isSelected ? 'is-selected' : ''} ${isHotel ? 'is-hotel' : ''}" style="width:${size}px;height:${size}px;background:${color};border:${border};${ring}"><span>${label}</span></div>`;
+  const size = isHotel ? 38 : 28;
+  const ring = isSelected
+    ? `box-shadow:0 0 0 3px #262B30,0 3px 10px rgba(38,43,48,0.28);`
+    : `box-shadow:0 2px 6px rgba(38,43,48,0.24);`;
+  const border = '2px solid #FFFFFF';
+  const content = isHotel
+    ? getPixelIcon('catFace', 24, { label: '丽枫酒店大本营' })
+    : `<span>${label}</span>`;
+  return `<div class="cz-pin ${isSelected ? 'is-selected' : ''} ${isHotel ? 'is-hotel' : ''}" style="width:${size}px;height:${size}px;background:${color};border:${border};${ring}">${content}</div>`;
 }
 
 export class KeylessLeafletAdapter {
