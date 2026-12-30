@@ -1,0 +1,864 @@
+{
+  "meta": {
+    "title": "潮州 3 日慢游",
+    "subtitle": "2027 元旦（1/1–1/3）· 5 人自驾 · 免登录离线导览",
+    "city": "潮州市",
+    "dates": "2027-01-01 ~ 2027-01-03",
+    "group": "5 位成人 · 自驾 · 二刷潮州",
+    "dataSource": "osm-wiki-approx",
+    "updatedAt": "2026-12-30"
+  },
+  "hotel": {
+    "id": "hotel",
+    "day": 0,
+    "seq": 0,
+    "title": "丽枫酒店（潮州古城人民广场店）",
+    "shortTitle": "丽枫酒店",
+    "navKeyword": "丽枫酒店(潮州古城人民广场店)",
+    "time": "全程驻点",
+    "category": "住宿大本营",
+    "address": "绿茵路 22 号金阳大厦（一楼大堂，6–9 层客房）",
+    "mode": "base",
+    "coords": {
+      "wgs84": [
+        116.623,
+        23.659
+      ],
+      "gcj02": [
+        116.627366,
+        23.656254
+      ],
+      "precision": "approximate",
+      "source": "人民广场绿茵路近似位置，待高德 Key 核验"
+    },
+    "summary": "位于新城与古城之间，往东打车到牌坊街/西湖约 10 分钟，往西自驾去枫溪、奎元片区顺路。酒店提供免费停车，适合全程把车停在这里。",
+    "tips": [
+      "免费停车",
+      "步行可达市博物馆",
+      "节假日建议打车进古城"
+    ],
+    "alternatives": []
+  },
+  "days": [
+    {
+      "day": 1,
+      "date": "1/1",
+      "weekday": "周五",
+      "title": "抵达 · 牛肉锅 · 夜游牌坊街",
+      "shortLabel": "Day 1",
+      "weather": "晴转多云 20℃ / 8℃",
+      "color": "#B24333",
+      "note": "中午 11:00 左右抵达潮州，放行李后直奔官塘潘记牛肉火锅（开元店）抢第一波。白天偏暖适合喝果汁冰，入夜降温至 8℃ 且江边风大，逛牌坊街记得添衣。",
+      "stops": [
+        {
+          "id": "d1-1",
+          "day": 1,
+          "seq": 1,
+          "title": "官塘潘记牛肉火锅（开元店）",
+          "shortTitle": "潘记牛肉锅",
+          "navKeyword": "官塘潘记牛肉火锅(开元店)",
+          "time": "11:30–13:00",
+          "category": "午餐 · 火锅 ①",
+          "address": "湘桥区开元路开元商场（古城近店）",
+          "mode": "taxi",
+          "coords": {
+            "wgs84": [
+              116.6446913,
+              23.6659918
+            ],
+            "gcj02": [
+              116.649094,
+              23.663274
+            ],
+            "precision": "osm-ref",
+            "source": "OSM 开元寺参照坐标"
+          },
+          "summary": "按群里定下的第一站：抵达后先吃牛肉火锅，不用跑远去官塘总店。抢中午第一波少排队，5 人点齐吊龙、匙柄、五花趾、嫩肉、胸口油与手打牛丸。",
+          "tips": [
+            "必吃第一站",
+            "建议打车到开元路口",
+            "白天 20℃ 饭后可顺路买果汁冰"
+          ],
+          "alternatives": [
+            {
+              "name": "潮汕良心果汁（永护店）",
+              "tag": "果汁冰 · 候补参考",
+              "address": "永护路（近人民广场与古城之间）",
+              "navKeyword": "潮汕良心果汁 永护店",
+              "note": "Day 1 白天偏暖，最适合喝果汁冰。"
+            },
+            {
+              "name": "亚强果汁冰（潮安旗舰店）",
+              "tag": "果汁冰 · 候补参考",
+              "address": "潮安区（自驾顺路）",
+              "navKeyword": "亚强果汁冰 潮安旗舰店",
+              "note": "若自驾从潮安方向进城，可顺路带杯招牌果汁冰。"
+            }
+          ],
+          "legFromPrev": {
+            "distanceMeters": 2347,
+            "durationSeconds": null,
+            "mode": "taxi",
+            "estimated": true
+          }
+        },
+        {
+          "id": "d1-2",
+          "day": 1,
+          "seq": 2,
+          "title": "潮州市博物馆",
+          "shortTitle": "市博物馆",
+          "navKeyword": "潮州市博物馆",
+          "time": "13:30–16:00",
+          "category": "室内展馆",
+          "address": "人民广场西南角（酒店步行即达）",
+          "mode": "car",
+          "coords": {
+            "wgs84": [
+              116.62417,
+              23.6525
+            ],
+            "gcj02": [
+              116.628537,
+              23.649756
+            ],
+            "precision": "osm-ref",
+            "source": "Wikipedia 潮州市博物馆坐标"
+          },
+          "summary": "吃完火锅回人民广场逛室内馆消食，看唐宋潮州窑陶瓷、金漆木雕、侨批与潮州通史。免费开放，09:00–17:00（16:00 停止进场），逛完可顺便回酒店加厚外套。",
+          "tips": [
+            "免费需预约",
+            "16:00 停止入场",
+            "逛完回酒店添衣"
+          ],
+          "alternatives": [],
+          "legFromPrev": {
+            "distanceMeters": 2577,
+            "durationSeconds": null,
+            "mode": "car",
+            "estimated": true
+          }
+        },
+        {
+          "id": "d1-3",
+          "day": 1,
+          "seq": 3,
+          "title": "老字号镇记牛杂店",
+          "shortTitle": "镇记牛杂",
+          "navKeyword": "老字号镇记牛杂店 环城西路",
+          "time": "17:00–18:00",
+          "category": "傍晚轻食 · 粿条",
+          "address": "环城西路 105-4（西湖公园斜对面）",
+          "mode": "taxi",
+          "coords": {
+            "wgs84": [
+              116.6401442,
+              23.6628151
+            ],
+            "gcj02": [
+              116.644538,
+              23.66009
+            ],
+            "precision": "osm-ref",
+            "source": "OSM 环城西路参照坐标"
+          },
+          "summary": "老字号一般白天营业、傍晚 18:30–19:00 收摊，趁关门前打车过来分食牛杂粿条垫胃，别吃太撑留肚子给牌坊街。若当天不想连吃两顿牛，也可改到 Day 3 早午。",
+          "tips": [
+            "赶收摊前",
+            "5 人分食留胃",
+            "包含粿条清单"
+          ],
+          "alternatives": [],
+          "legFromPrev": {
+            "distanceMeters": 1994,
+            "durationSeconds": null,
+            "mode": "taxi",
+            "estimated": true
+          }
+        },
+        {
+          "id": "d1-4",
+          "day": 1,
+          "seq": 4,
+          "title": "牌坊街夜游（吴进平 + 老炳甘草水果）",
+          "shortTitle": "牌坊街小吃",
+          "navKeyword": "吴进平小食店 牌坊街",
+          "time": "18:30–21:00",
+          "category": "夜游 · 小吃",
+          "address": "牌坊街城区（吴进平小食店 / 老炳·七丛松）",
+          "mode": "walk",
+          "coords": {
+            "wgs84": [
+              116.6452608,
+              23.6644542
+            ],
+            "gcj02": [
+              116.649665,
+              23.661737
+            ],
+            "precision": "osm-ref",
+            "source": "OSM 牌坊街参照坐标"
+          },
+          "summary": "从西湖/环城西路往东步行逛亮灯后的牌坊街。分食吴进平春卷、卷煎及各类潮式粿（出发前确认晚间是否营业），再配老炳·七丛松甘草水果解腻。",
+          "tips": [
+            "步行漫游",
+            "入夜约 8℃ 添衣",
+            "不赶打卡"
+          ],
+          "alternatives": [
+            {
+              "name": "老炳·七丛松甘草水果",
+              "tag": "水果 · 群内已定",
+              "address": "牌坊街城区（4.3 分 / 人均约 ¥19）",
+              "navKeyword": "老炳 七丛松甘草水果 牌坊街",
+              "note": "切块爽脆解腻，适合逛街分食。"
+            },
+            {
+              "name": "吴进平小食店",
+              "tag": "小吃 · 群内已定",
+              "address": "牌坊街城区（4.0 分 / 人均约 ¥5）",
+              "navKeyword": "吴进平小食店 牌坊街",
+              "note": "老字号春卷、卷煎与传统粿品。"
+            }
+          ],
+          "legFromPrev": {
+            "distanceMeters": 553,
+            "durationSeconds": null,
+            "mode": "walk",
+            "estimated": true
+          }
+        },
+        {
+          "id": "d1-5",
+          "day": 1,
+          "seq": 5,
+          "title": "广济楼 / 滨江长廊（远观灯光秀）",
+          "shortTitle": "江边远观",
+          "navKeyword": "广济楼 潮州",
+          "time": "20:00（约 15 分钟）",
+          "category": "顺路夜景",
+          "address": "东门口滨江长廊（不上广济桥）",
+          "mode": "walk",
+          "coords": {
+            "wgs84": [
+              116.6477495,
+              23.6657036
+            ],
+            "gcj02": [
+              116.652159,
+              23.662991
+            ],
+            "precision": "osm-ref",
+            "source": "OSM 广济楼参照坐标"
+          },
+          "summary": "按大家偏好不上广济桥，顺路在广济楼外滨江长廊远观一眼 20:00 灯光秀即可。江边夜晚风大，看完可直接打车回酒店休息。",
+          "tips": [
+            "免费远观",
+            "风大注意保暖",
+            "不上桥"
+          ],
+          "alternatives": [],
+          "legFromPrev": {
+            "distanceMeters": 290,
+            "durationSeconds": null,
+            "mode": "walk",
+            "estimated": true
+          }
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "1/2",
+      "weekday": "周六",
+      "title": "陶瓷展馆 · 人文 · 卤水锅",
+      "shortLabel": "Day 2",
+      "weather": "多云 14℃ / 9℃",
+      "color": "#1F6865",
+      "note": "降温至 14℃/9℃，多安排室内展馆避风。上午自驾走西侧枫溪线极顺路，下午跨韩江大桥直达韩文公祠，晚上用滚烫的卤水火锅收尾。",
+      "stops": [
+        {
+          "id": "d2-1",
+          "day": 2,
+          "seq": 1,
+          "title": "雷记粿条面肠粉（雄英大厦定位）",
+          "shortTitle": "雷记肠粉",
+          "navKeyword": "雷记粿条面肠粉 雄英大厦",
+          "time": "08:30–09:30",
+          "category": "早餐 · 肠粉粿条",
+          "address": "潮安区雄英大厦东北门北 70 米（瓷兴路/枫溪广场）",
+          "mode": "car",
+          "coords": {
+            "wgs84": [
+              116.605,
+              23.656
+            ],
+            "gcj02": [
+              116.609348,
+              23.653242
+            ],
+            "precision": "approximate",
+            "source": "枫溪广场/雄英大厦近似位置，待高德 Key 核验"
+          },
+          "summary": "群里发的是「外马路店」名但定位指向雄英大厦东北门北 70 米，出发前建议核对一下分店；走雄英大厦离酒店近，也顺接下一站瓷都陈列馆。",
+          "tips": [
+            "自驾方便",
+            "待确认分店",
+            "含粿条肠粉"
+          ],
+          "alternatives": [
+            {
+              "name": "雷记粿条面肠粉（外马路店核对）",
+              "tag": "同名核对",
+              "address": "出发前在高德内搜索确认实际要去的门店",
+              "navKeyword": "雷记粿条面肠粉 外马路",
+              "note": "若实际想吃古城外马路一带，可改为下午顺路。"
+            }
+          ],
+          "legFromPrev": {
+            "distanceMeters": 1865,
+            "durationSeconds": null,
+            "mode": "car",
+            "estimated": true
+          }
+        },
+        {
+          "id": "d2-2",
+          "day": 2,
+          "seq": 2,
+          "title": "中国瓷都陈列馆",
+          "shortTitle": "瓷都陈列馆",
+          "navKeyword": "中国瓷都陈列馆 潮州",
+          "time": "09:45–11:30",
+          "category": "室内展馆",
+          "address": "潮安区新风路枫溪陶瓷城",
+          "mode": "car",
+          "coords": {
+            "wgs84": [
+              116.601,
+              23.649
+            ],
+            "gcj02": [
+              116.605346,
+              23.646243
+            ],
+            "precision": "approximate",
+            "source": "枫溪陶瓷城近似位置，待高德 Key 核验"
+          },
+          "summary": "广东省内规模最大的陶瓷专业展馆，6000+ 件展品，包括 62 米瓷壁画《清明上河图》与国礼瓷。降温天室内逛展清净舒服。",
+          "tips": [
+            "自驾直达",
+            "人少清幽",
+            "适合降温天"
+          ],
+          "alternatives": [],
+          "legFromPrev": {
+            "distanceMeters": 879,
+            "durationSeconds": null,
+            "mode": "car",
+            "estimated": true
+          }
+        },
+        {
+          "id": "d2-3",
+          "day": 2,
+          "seq": 3,
+          "title": "潮汕菜午餐（千潮宴总店参考）",
+          "shortTitle": "潮汕菜午餐",
+          "navKeyword": "千潮宴潮州菜总店 新洋路",
+          "time": "12:00–13:30",
+          "category": "午餐 · 待定最终店",
+          "address": "新洋路民主大厦（候补：开发餐厅枫春南路店）",
+          "mode": "car",
+          "coords": {
+            "wgs84": [
+              116.6222143,
+              23.6701909
+            ],
+            "gcj02": [
+              116.62658,
+              23.667442
+            ],
+            "precision": "osm-ref",
+            "source": "OSM 新洋路参照坐标"
+          },
+          "summary": "5 人点正餐刚好能凑齐卤鹅、蚝烙、反沙芋等潮汕经典，也可询问店家有没有「老香橼蒸乌耳鳗」作为鳗鱼体验补充。",
+          "tips": [
+            "5 人合餐划算",
+            "最终门店待定"
+          ],
+          "alternatives": [
+            {
+              "name": "千潮宴潮州菜总店",
+              "tag": "当前参考",
+              "address": "新洋路民主大厦",
+              "navKeyword": "千潮宴潮州菜总店 新洋路",
+              "link": "https://www.dianping.com/shop/l9woSvffritn8vmx/photos/tag-%E4%BB%B7%E7%9B%AE%E8%A1%A8",
+              "linkLabel": "大众点评价目表",
+              "note": "环境整洁、菜品齐全，适合 5 人聚餐。"
+            },
+            {
+              "name": "开发餐厅（枫春南路店）",
+              "tag": "候补参考",
+              "address": "枫春南路（距酒店较近）",
+              "navKeyword": "开发餐厅 枫春南路店",
+              "note": "老牌本地潮菜馆，烟火气足、回酒店方便。"
+            }
+          ],
+          "legFromPrev": {
+            "distanceMeters": 3199,
+            "durationSeconds": null,
+            "mode": "car",
+            "estimated": true
+          }
+        },
+        {
+          "id": "d2-4",
+          "day": 2,
+          "seq": 4,
+          "title": "韩文公祠",
+          "shortTitle": "韩文公祠",
+          "navKeyword": "韩文公祠 潮州",
+          "time": "14:00–15:30",
+          "category": "人文古迹",
+          "address": "湘桥区东山路 18 号（韩江东岸）",
+          "mode": "car",
+          "coords": {
+            "wgs84": [
+              116.6557001,
+              23.6665196
+            ],
+            "gcj02": [
+              116.660127,
+              23.66382
+            ],
+            "precision": "osm-ref",
+            "source": "OSM 韩文公祠参照坐标"
+          },
+          "summary": "这次行程新打卡的人文景点。建议自驾走韩江大桥直达东岸，避开风大的广济桥步行。08:30–17:00 开放，免费但需提前实名预约。",
+          "tips": [
+            "需提前预约",
+            "自驾过韩江大桥",
+            "登侍郎阁远眺韩江"
+          ],
+          "alternatives": [],
+          "legFromPrev": {
+            "distanceMeters": 3440,
+            "durationSeconds": null,
+            "mode": "car",
+            "estimated": true
+          }
+        },
+        {
+          "id": "d2-5",
+          "day": 2,
+          "seq": 5,
+          "title": "潮州市饶宗颐博物馆（颐园）",
+          "shortTitle": "饶宗颐博物馆",
+          "navKeyword": "饶宗颐学术馆 潮州",
+          "time": "15:45–17:00",
+          "category": "室内展馆 · 庭园",
+          "address": "湘桥区东中城脚 15 号（下水门西侧）",
+          "mode": "taxi",
+          "coords": {
+            "wgs84": [
+              116.6472513,
+              23.6648571
+            ],
+            "gcj02": [
+              116.65166,
+              23.662143
+            ],
+            "precision": "osm-ref",
+            "source": "OSM 饶宗颐学术馆参照坐标"
+          },
+          "summary": "09:00–17:30（17:00 停止入场），免费。岭南庭园配潮式民居，游客稀少、节奏很慢。16:30 前顺路可拐去买份咸水粿。",
+          "tips": [
+            "免费参观",
+            "17:00 停入",
+            "庭园清幽人少"
+          ],
+          "alternatives": [
+            {
+              "name": "开元上西平咸水粿（开元店）",
+              "tag": "水粿 · 16:30 前买",
+              "address": "开元路一带（通常下午售罄较早）",
+              "navKeyword": "开元上西平咸水粿 开元店",
+              "link": "https://www.dianping.com/shop/58075043/photos?pg=5",
+              "linkLabel": "大众点评",
+              "note": "潮州传统热乎咸水粿配菜脯粒，适合下午茶垫胃。"
+            }
+          ],
+          "legFromPrev": {
+            "distanceMeters": 882,
+            "durationSeconds": null,
+            "mode": "taxi",
+            "estimated": true
+          }
+        },
+        {
+          "id": "d2-6",
+          "day": 2,
+          "seq": 6,
+          "title": "卤水火锅（厦寺阿国参考）",
+          "shortTitle": "卤水火锅",
+          "navKeyword": "厦寺阿国鱼生鹅肠卤水牛肉火锅",
+          "time": "18:00–19:45",
+          "category": "晚餐 · 火锅 ② · 待定店",
+          "address": "厦寺直街 1 号（距丽枫酒店约 1.2 公里）",
+          "mode": "car",
+          "coords": {
+            "wgs84": [
+              116.63,
+              23.652
+            ],
+            "gcj02": [
+              116.634376,
+              23.649263
+            ],
+            "precision": "approximate",
+            "source": "厦寺直街近似位置，待高德 Key 核验"
+          },
+          "summary": "周六降温正适合涮咸香浓郁的卤水锅！鹅肠、粉鹅肝、牛肉、鲜虾必点。以下候选门店静态展示，群内拍板哪家直接点「高德搜店」即可。",
+          "tips": [
+            "火锅 ②",
+            "待定最终店",
+            "暖胃御寒"
+          ],
+          "alternatives": [
+            {
+              "name": "厦寺阿国鱼生鹅肠卤水牛肉火锅",
+              "tag": "距酒店近",
+              "address": "厦寺直街 1 号（距酒店约 1.2 km）",
+              "navKeyword": "厦寺阿国鱼生鹅肠卤水牛肉火锅",
+              "note": "离酒店近，吃完方便。"
+            },
+            {
+              "name": "潮鑫垚非遗卤水火锅（新安街店）",
+              "tag": "候补参考",
+              "address": "新安街 9 号",
+              "navKeyword": "潮鑫垚非遗卤水火锅 新安街"
+            },
+            {
+              "name": "福至·卤水火锅",
+              "tag": "候补参考",
+              "address": "东门街永兴街 12 号",
+              "navKeyword": "福至 卤水火锅 东门街"
+            },
+            {
+              "name": "英歌卤鼎",
+              "tag": "候补参考",
+              "address": "环城西路 170 号",
+              "navKeyword": "英歌卤鼎 环城西路"
+            },
+            {
+              "name": "蔡得好·百年老房卤水火锅",
+              "tag": "热门笔记",
+              "address": "古城老房风格，详见点评",
+              "navKeyword": "蔡得好 百年老房卤水火锅",
+              "link": "https://m.dianping.com/discovery/1284491272",
+              "linkLabel": "大众点评笔记"
+            },
+            {
+              "name": "谢三卤·三十八年非遗卤水火锅",
+              "tag": "热门笔记",
+              "address": "非遗老味道，详见点评",
+              "navKeyword": "谢三卤 卤水火锅 潮州",
+              "link": "https://m.dianping.com/discovery/1967125548",
+              "linkLabel": "大众点评笔记"
+            },
+            {
+              "name": "潮澎派",
+              "tag": "热门参考",
+              "address": "潮州热门卤水火锅候选",
+              "navKeyword": "潮澎派 卤水火锅 潮州"
+            }
+          ],
+          "legFromPrev": {
+            "distanceMeters": 2269,
+            "durationSeconds": null,
+            "mode": "car",
+            "estimated": true
+          }
+        },
+        {
+          "id": "d2-7",
+          "day": 2,
+          "seq": 7,
+          "title": "枫春白粥（含唯一生腌备选）",
+          "shortTitle": "枫春白粥",
+          "navKeyword": "枫春白粥 腾瑞柏嘉名庭",
+          "time": "21:30（可选宵夜）",
+          "category": "夜宵 · 群内已定",
+          "address": "枫春南路腾瑞柏嘉名庭 206",
+          "mode": "car",
+          "coords": {
+            "wgs84": [
+              116.629,
+              23.651
+            ],
+            "gcj02": [
+              116.633374,
+              23.648262
+            ],
+            "precision": "approximate",
+            "source": "枫春南路腾瑞柏嘉名庭近似位置，待高德 Key 核验"
+          },
+          "summary": "营业至凌晨 3 点。大家吃热白粥、炒薄壳米、卤猪肠与各类熟食小炒；大多数人不吃生腌，仅把唯一一份小份生腌放在这里供想尝鲜的人单点。",
+          "tips": [
+            "营业至 03:00",
+            "唯一生腌备选",
+            "熟食选择多"
+          ],
+          "alternatives": [],
+          "legFromPrev": {
+            "distanceMeters": 151,
+            "durationSeconds": null,
+            "mode": "car",
+            "estimated": true
+          }
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "1/3",
+      "weekday": "周日",
+      "title": "自然醒早餐 · 补漏 · 午饭返程",
+      "shortLabel": "Day 3",
+      "weather": "多云 15℃ / 8℃",
+      "color": "#8C6126",
+      "note": "不赶早，睡懒觉吃本地邻里肠粉与热猪血汤，退房后轻松补逛一个展馆或买手信，吃完午饭从容返程。",
+      "stops": [
+        {
+          "id": "d3-1",
+          "day": 3,
+          "seq": 1,
+          "title": "裕记肠粉（奎元店）+ 猪血汤",
+          "shortTitle": "裕记肠粉",
+          "navKeyword": "裕记肠粉 奎元店 福新路",
+          "time": "09:00–10:00",
+          "category": "早餐 · 群内已定",
+          "address": "池湖村福新路 9 号 4-3 号铺面（奎元片区）",
+          "mode": "car",
+          "coords": {
+            "wgs84": [
+              116.609,
+              23.668
+            ],
+            "gcj02": [
+              116.613352,
+              23.665242
+            ],
+            "precision": "approximate",
+            "source": "池湖村福新路近似位置，待高德 Key 核验"
+          },
+          "summary": "自然醒后自驾到奎元片区吃本地邻里肠粉，同时就近在高德现搜一家评分高的「珍珠花菜猪血汤」，暖胃舒服。",
+          "tips": [
+            "睡懒觉",
+            "本地邻里店",
+            "顺路现搜猪血汤"
+          ],
+          "alternatives": [
+            {
+              "name": "奎元片区「珍珠花菜猪血汤」",
+              "tag": "现场搜店",
+              "address": "奎元片区或酒店周边",
+              "navKeyword": "珍珠花菜猪血汤",
+              "note": "潮州本地早餐常见小吃，无需专门远跑。"
+            }
+          ],
+          "legFromPrev": {
+            "distanceMeters": 1742,
+            "durationSeconds": null,
+            "mode": "car",
+            "estimated": true
+          }
+        },
+        {
+          "id": "d3-2",
+          "day": 3,
+          "seq": 2,
+          "title": "补漏二选一：己略黄公祠 / 百师园创意馆",
+          "shortTitle": "展馆补漏",
+          "navKeyword": "己略黄公祠 潮州",
+          "time": "10:15–11:30",
+          "category": "退房后轻逛",
+          "address": "A. 己略黄公祠（古城）/ B. 百师园创意馆（高厝塘村）",
+          "mode": "car",
+          "coords": {
+            "wgs84": [
+              116.6438519,
+              23.6681124
+            ],
+            "gcj02": [
+              116.648254,
+              23.665393
+            ],
+            "precision": "osm-ref",
+            "source": "OSM 己略黄公祠参照坐标"
+          },
+          "summary": "退房后留 1 小时轻松收尾：偏好金漆木雕老宅去古城己略黄公祠；偏好宽敞好停车、看非遗手信直接上高速去百师园创意馆（09:00–17:00）。",
+          "tips": [
+            "不赶时间",
+            "可顺路买手信"
+          ],
+          "alternatives": [
+            {
+              "name": "己略黄公祠",
+              "tag": "古城老宅 · 木雕",
+              "address": "湘桥区义安路铁巷 2 号",
+              "navKeyword": "己略黄公祠 潮州",
+              "note": "潮州木雕巅峰之作，小巧精致约 30 分钟可逛完。"
+            },
+            {
+              "name": "百师园创意馆",
+              "tag": "好停车 · 手信",
+              "address": "潮州大道北段高厝塘村（09:00–17:00）",
+              "navKeyword": "百师园创意馆 潮州",
+              "note": "非遗展陈 + 文创手信，自驾停车省心。"
+            }
+          ],
+          "legFromPrev": {
+            "distanceMeters": 3555,
+            "durationSeconds": null,
+            "mode": "car",
+            "estimated": true
+          }
+        },
+        {
+          "id": "d3-3",
+          "day": 3,
+          "seq": 3,
+          "title": "鳗鱼火锅 / 备选：阿荣砂锅粥（永护路店）",
+          "shortTitle": "鳗鱼锅 / 砂锅粥",
+          "navKeyword": "阿荣砂锅粥 永护路店 潮州",
+          "time": "12:00–13:30 → 返程",
+          "category": "午餐 · 火锅 ③ · 待定店",
+          "address": "永护路（阿荣砂锅粥）/ 或返程绕汕头吃深海鳗鱼火锅",
+          "mode": "car",
+          "coords": {
+            "wgs84": [
+              116.6331469,
+              23.6644776
+            ],
+            "gcj02": [
+              116.637528,
+              23.661743
+            ],
+            "precision": "osm-ref",
+            "source": "OSM 永护路参照坐标"
+          },
+          "summary": "潮州本地深海鳗鱼火锅专门店较少（口碑好的多在汕头，如啊尾深海鳗鱼火锅）。如果返程不绕路汕头且没碰到心仪新店，可用阿荣砂锅粥（热腾腾虾蟹粥）收尾。",
+          "tips": [
+            "火锅 ③ / 砂锅粥",
+            "吃完直接返程"
+          ],
+          "alternatives": [
+            {
+              "name": "阿荣砂锅粥（永护路店）",
+              "tag": "砂锅粥 · 潮州备选",
+              "address": "永护路",
+              "navKeyword": "阿荣砂锅粥 永护路店",
+              "link": "https://m.dianping.com/dishes/list/c221d10000048?notitlebar=1",
+              "linkLabel": "大众点评榜单",
+              "note": "虾蟹砂锅粥暖胃鲜甜，5 人分食一锅刚好。"
+            },
+            {
+              "name": "啊尾深海鳗鱼火锅（汕头）",
+              "tag": "鳗鱼火锅 · 汕头绕行",
+              "address": "汕头市（若返程顺路可绕行）",
+              "navKeyword": "啊尾深海鳗鱼火锅",
+              "city": "汕头",
+              "link": "https://www.dianping.com/shop/l7AtztpmIsaydVrP/photos",
+              "linkLabel": "大众点评",
+              "note": "如想坚持吃齐三种火锅，返程绕汕头选择更稳。"
+            }
+          ],
+          "legFromPrev": {
+            "distanceMeters": 1165,
+            "durationSeconds": null,
+            "mode": "car",
+            "estimated": true
+          }
+        }
+      ]
+    }
+  ],
+  "weather": [
+    {
+      "date": "1/1（周五）",
+      "summary": "晴转多云",
+      "temp": "20℃ / 8℃",
+      "tip": "午间偏暖适合喝果汁冰；入夜江边风大，回酒店添厚外套。"
+    },
+    {
+      "date": "1/2（周六）",
+      "summary": "多云",
+      "temp": "14℃ / 9℃",
+      "tip": "明显降温，多逛室内馆（瓷都陈列馆/饶宗颐博物馆），晚上吃卤水锅暖胃。"
+    },
+    {
+      "date": "1/3（周日）",
+      "summary": "多云",
+      "temp": "15℃ / 8℃",
+      "tip": "早间微凉，热肠粉配猪血汤正好，午后轻松返程。"
+    }
+  ],
+  "checklist": {
+    "reservations": [
+      {
+        "name": "潮州市博物馆",
+        "note": "免费，提前公众号预约，09:00–17:00（16:00 停止进场）。"
+      },
+      {
+        "name": "韩文公祠",
+        "note": "免费，节假日需提前实名预约，08:30–17:00。"
+      },
+      {
+        "name": "潮州市饶宗颐博物馆",
+        "note": "免费，09:00–17:30（17:00 停止入场），人少清幽。"
+      },
+      {
+        "name": "中国瓷都陈列馆",
+        "note": "出发前确认元旦开放时间与停车位置。"
+      }
+    ],
+    "traffic": [
+      "关注「潮州交警」公众号查看 2027 元旦古城限行时段，外地牌或高峰期建议把车停在丽枫酒店（免费停车），打车进古城。",
+      "去韩江东岸（韩文公祠）建议直接自驾走韩江大桥，省去吹冷风走广济桥。",
+      "微信内直接点「高德导航」可能被拦截，可点击右上角「在浏览器中打开」或使用每张卡片的「复制地址」粘贴进高德 App。"
+    ],
+    "pendingSummary": [
+      {
+        "item": "卤水火锅",
+        "choice": "厦寺阿国 / 潮鑫垚 / 福至 / 英歌卤鼎 / 蔡得好 / 谢三卤 / 潮澎派"
+      },
+      {
+        "item": "鳗鱼火锅",
+        "choice": "潮州专门店极少，可返程绕汕头吃「啊尾」或改吃潮州「阿荣砂锅粥」"
+      },
+      {
+        "item": "潮汕菜",
+        "choice": "千潮宴潮州菜总店（新洋路）或开发餐厅（枫春南路）"
+      },
+      {
+        "item": "果汁冰",
+        "choice": "潮汕良心果汁（永护店）或亚强果汁冰（潮安旗舰店），建议 Day 1 喝"
+      },
+      {
+        "item": "咸水粿",
+        "choice": "开元上西平咸水粿（开元店），16:30 前购买"
+      },
+      {
+        "item": "猪血汤",
+        "choice": "Day 3 早上在奎元片区或酒店周边现搜高分店"
+      },
+      {
+        "item": "雷记分店核对",
+        "choice": "群内写的「外马路店」但定位在雄英大厦，出发前核对实际门店"
+      }
+    ],
+    "offlineNote": "首次联网打开本页后，行程文字、站点清单、地图组件与离线方位简图会自动缓存在本机，弱网或离线也能随时查看；已浏览过的高德地图区域瓦片也会一并留存。"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "潮州 3 日慢游路线导览",
+  "short_name": "潮州慢游",
+  "description": "2027 元旦潮州 3 日自驾慢游路线地图、美食待定清单与高德导航跳转，支持离线查看。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F4EF",
+  "theme_color": "#1F6865",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

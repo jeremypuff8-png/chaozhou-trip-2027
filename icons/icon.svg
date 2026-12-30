@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="潮州慢游">
+  <rect width="128" height="128" rx="28" fill="#1F6865"/>
+  <!-- 简化的潮州牌坊屋檐与立柱意象 -->
+  <path d="M26 46h76M36 34h56M48 46v46M80 46v46M34 92h60" fill="none" stroke="#F6F4EF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 46l14-12h56l14 12" fill="none" stroke="#F6F4EF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="68" r="8" fill="#B24333"/>
+</svg>
