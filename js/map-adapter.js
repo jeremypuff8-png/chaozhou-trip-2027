@@ -16,20 +16,23 @@ import { getGcj02 } from './coord.js';
 import { getPixelIcon } from './pixel-icons.js';
 
 const DAY_COLORS = {
-  0: '#4F5A66',
-  1: '#A6323B',
-  2: '#536B80',
-  3: '#B67B1E'
+  0: '#4A7BB7',
+  1: '#E05A47',
+  2: '#3B7DD8',
+  3: '#D98A1F'
 };
 
+const WALK_FRAME_1 = getPixelIcon('catWalk1', 38);
+const WALK_FRAME_2 = getPixelIcon('catWalk2', 38);
+
 function createPinHtml(label, color, isHotel, isSelected) {
-  const size = isHotel ? 38 : 28;
+  const size = isHotel ? 40 : 28;
   const ring = isSelected
-    ? `box-shadow:0 0 0 3px #262B30,0 3px 10px rgba(38,43,48,0.28);`
-    : `box-shadow:0 2px 6px rgba(38,43,48,0.24);`;
-  const border = '2px solid #FFFFFF';
+    ? `box-shadow:0 0 0 3px #1E2A38,0 3px 10px rgba(30,42,56,0.28);`
+    : `box-shadow:0 2px 6px rgba(30,42,56,0.22);`;
+  const border = isHotel ? '2px solid #4A7BB7' : '2px solid #FFFFFF';
   const content = isHotel
-    ? getPixelIcon('catFace', 24, { label: '丽枫酒店大本营' })
+    ? getPixelIcon('catSleep', 30, { label: '丽枫酒店大本营' })
     : `<span>${label}</span>`;
   return `<div class="cz-pin ${isSelected ? 'is-selected' : ''} ${isHotel ? 'is-hotel' : ''}" style="width:${size}px;height:${size}px;background:${color};border:${border};${ring}">${content}</div>`;
 }
@@ -47,6 +50,20 @@ export class KeylessLeafletAdapter {
     this.tileErrors = 0;
     this.tileLoads = 0;
     this.notifiedFallback = false;
+
+    // 地图巡游小蓝猫动画状态
+    this.catMarker = null;
+    this.catRafId = null;
+    this.catEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.catPath = [];
+    this.catCumDist = [];
+    this.catTotalDist = 0;
+    this.catProgress = 0;
+    this.catLastTs = 0;
+    this.catFrameTimer = 0;
+    this.catFrameIdx = 0;
+    this.catFacingLeft = false;
+    this.activeDayCache = 'all';
   }
 
   async init(container, trip, callbacks = {}) {
@@ -103,38 +120,193 @@ export class KeylessLeafletAdapter {
     return list;
   }
 
+  buildWalkPath(activeDay) {
+    const pts = [];
+    const hotelCoords = getGcj02(this.trip.hotel?.coords);
+    for (const day of this.trip.days) {
+      if (activeDay !== 'all' && String(day.day) !== String(activeDay)) continue;
+      if (day.verifiedPolyline && day.verifiedPolyline.length > 1) {
+        // 下采样减少微小冗余点，保证巡游顺滑
+        for (let i = 0; i < day.verifiedPolyline.length; i++) {
+          const p = day.verifiedPolyline[i];
+          const prev = pts[pts.length - 1];
+          if (!prev || Math.hypot(p[0] - prev[0], p[1] - prev[1]) > 0.00018) {
+            pts.push(p);
+          }
+        }
+      } else {
+        if (hotelCoords) pts.push(hotelCoords);
+        for (const s of day.stops) {
+          const c = getGcj02(s.coords);
+          if (c) pts.push(c);
+        }
+      }
+    }
+    return pts;
+  }
+
+  ensureCatWalker(activeDay, resetProgress = false) {
+    if (!this.map) return;
+    const pts = this.buildWalkPath(activeDay);
+    this.catPath = pts;
+    this.catCumDist = [0];
+    let total = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const dx = (pts[i][0] - pts[i - 1][0]) * Math.cos((pts[i][1] * Math.PI) / 180);
+      const dy = pts[i][1] - pts[i - 1][1];
+      total += Math.hypot(dx, dy);
+      this.catCumDist.push(total);
+    }
+    this.catTotalDist = total;
+
+    if (resetProgress) {
+      this.catProgress = 0;
+    }
+
+    if (pts.length < 2 || total <= 0) {
+      this.stopCatWalk();
+      if (this.catMarker) {
+        this.catMarker.remove();
+        this.catMarker = null;
+      }
+      return;
+    }
+
+    const start = pts[0];
+    if (!this.catMarker) {
+      const icon = window.L.divIcon({
+        className: 'cz-div-icon',
+        html: `<div class="cz-walker-wrap" title="巡游小蓝猫 · 点我听喵语"><span class="cz-walker-shadow"></span><span class="cz-walker-sprite">${WALK_FRAME_1}</span></div>`,
+        iconSize: [44, 44],
+        iconAnchor: [22, 34]
+      });
+      this.catMarker = window.L.marker([start[1], start[0]], {
+        icon,
+        zIndexOffset: 1400,
+        interactive: true
+      }).addTo(this.map);
+
+      this.catMarker.on('click', () => {
+        this.callbacks.onCatClick?.();
+      });
+    } else if (resetProgress) {
+      this.catMarker.setLatLng([start[1], start[0]]);
+    }
+
+    if (this.catEnabled) {
+      this.startCatWalk();
+    } else {
+      this.stopCatWalk();
+    }
+  }
+
+  samplePathAt(progress) {
+    const target = progress * this.catTotalDist;
+    let lo = 0;
+    let hi = this.catCumDist.length - 1;
+    while (lo < hi - 1) {
+      const mid = (lo + hi) >> 1;
+      if (this.catCumDist[mid] <= target) lo = mid;
+      else hi = mid;
+    }
+    const segStart = this.catCumDist[lo];
+    const segEnd = this.catCumDist[hi];
+    const ratio = segEnd > segStart ? (target - segStart) / (segEnd - segStart) : 0;
+    const a = this.catPath[lo];
+    const b = this.catPath[hi];
+    const lng = a[0] + (b[0] - a[0]) * ratio;
+    const lat = a[1] + (b[1] - a[1]) * ratio;
+    const dLng = b[0] - a[0];
+    return { lat, lng, dLng };
+  }
+
+  startCatWalk() {
+    if (this.catRafId || !this.catMarker || this.catPath.length < 2) return;
+    this.catLastTs = performance.now();
+    const step = (now) => {
+      if (!this.catEnabled || !this.map || !this.catMarker) {
+        this.catRafId = null;
+        return;
+      }
+      const dt = Math.min(now - this.catLastTs, 100);
+      this.catLastTs = now;
+
+      // 单日约 26 秒完整走一圈，全 3 日约 46 秒
+      const loopMs = this.activeDayCache === 'all' ? 46000 : 26000;
+      this.catProgress = (this.catProgress + dt / loopMs) % 1;
+
+      const { lat, lng, dLng } = this.samplePathAt(this.catProgress);
+      this.catMarker.setLatLng([lat, lng]);
+
+      const el = this.catMarker.getElement();
+      const spriteEl = el?.querySelector('.cz-walker-sprite');
+      if (spriteEl) {
+        if (Math.abs(dLng) > 0.00002) {
+          this.catFacingLeft = dLng < 0;
+        }
+        spriteEl.classList.toggle('is-facing-left', this.catFacingLeft);
+
+        this.catFrameTimer += dt;
+        if (this.catFrameTimer >= 220) {
+          this.catFrameTimer = 0;
+          this.catFrameIdx = 1 - this.catFrameIdx;
+          spriteEl.innerHTML = this.catFrameIdx === 0 ? WALK_FRAME_1 : WALK_FRAME_2;
+        }
+      }
+
+      this.catRafId = requestAnimationFrame(step);
+    };
+    this.catRafId = requestAnimationFrame(step);
+  }
+
+  stopCatWalk() {
+    if (this.catRafId) {
+      cancelAnimationFrame(this.catRafId);
+      this.catRafId = null;
+    }
+  }
+
+  setCatWalkEnabled(enabled) {
+    this.catEnabled = Boolean(enabled);
+    if (this.catEnabled) {
+      this.startCatWalk();
+    } else {
+      this.stopCatWalk();
+    }
+  }
+
+  isCatWalkEnabled() {
+    return this.catEnabled;
+  }
+
   render(activeDay, selectedId) {
     if (!this.map || !this.trip) return;
+    const dayChanged = String(this.activeDayCache) !== String(activeDay);
+    this.activeDayCache = activeDay;
+
     this.routeLayer.clearLayers();
     this.markerLayer.clearLayers();
     this.markersById.clear();
 
     const hotelCoords = getGcj02(this.trip.hotel?.coords);
 
-    // 1. 绘制路线折线（若有高德 API 同步的真实 polyline 优先使用，否则连起各站 GCJ-02 点）
+    // 1. 绘制路线折线（高德官方真实道路折线优先）
     for (const day of this.trip.days) {
       const isVisible = activeDay === 'all' || String(day.day) === String(activeDay);
       if (!isVisible) continue;
 
-      const color = DAY_COLORS[day.day] || '#1F6865';
-      const points = [];
-      if (hotelCoords) points.push(hotelCoords);
-      for (const s of day.stops) {
-        const c = getGcj02(s.coords);
-        if (c) points.push(c);
-      }
+      const color = DAY_COLORS[day.day] || '#3B7DD8';
 
       if (day.verifiedPolyline && day.verifiedPolyline.length > 1) {
         const latLngs = day.verifiedPolyline.map(([lng, lat]) => [lat, lng]);
         window.L.polyline(latLngs, {
           color,
-          weight: activeDay === 'all' ? 3.5 : 4.5,
-          opacity: activeDay === 'all' ? 0.72 : 0.92,
+          weight: activeDay === 'all' ? 3.8 : 4.8,
+          opacity: activeDay === 'all' ? 0.78 : 0.92,
           lineJoin: 'round',
           lineCap: 'round'
         }).addTo(this.routeLayer);
       } else {
-        // 分段连线：步行段使用虚线，驾车/打车段使用实线
         const chain = [];
         if (this.trip.hotel && hotelCoords) chain.push({ coords: hotelCoords, mode: 'base' });
         for (const s of day.stops) {
@@ -153,7 +325,7 @@ export class KeylessLeafletAdapter {
             {
               color,
               weight: activeDay === 'all' ? 3 : 4,
-              opacity: activeDay === 'all' ? 0.65 : 0.88,
+              opacity: activeDay === 'all' ? 0.68 : 0.9,
               dashArray: isWalk ? '6 6' : null,
               lineJoin: 'round',
               lineCap: 'round'
@@ -170,9 +342,9 @@ export class KeylessLeafletAdapter {
       if (!gcj) continue;
       const isHotel = stop.id === this.trip.hotel?.id;
       const isSelected = stop.id === selectedId;
-      const color = isHotel ? DAY_COLORS[0] : DAY_COLORS[stop.day] || '#1F6865';
+      const color = isHotel ? DAY_COLORS[0] : DAY_COLORS[stop.day] || '#3B7DD8';
       const label = isHotel ? '住' : String(stop.seq);
-      const size = isHotel ? 34 : 28;
+      const size = isHotel ? 40 : 28;
 
       const icon = window.L.divIcon({
         className: 'cz-div-icon',
@@ -201,6 +373,9 @@ export class KeylessLeafletAdapter {
 
       this.markersById.set(stop.id, marker);
     }
+
+    // 3. 启动或更新地图上沿路线移动的全身小蓝猫
+    this.ensureCatWalker(activeDay, dayChanged);
   }
 
   fitActiveDay(activeDay) {
@@ -234,6 +409,8 @@ export class KeylessLeafletAdapter {
   }
 
   destroy() {
+    this.stopCatWalk();
+    this.catMarker = null;
     this.map?.remove();
     this.map = null;
   }

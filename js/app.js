@@ -20,10 +20,16 @@ import {
 import { CAT_LINES, getPixelIcon } from './pixel-icons.js';
 
 const DAY_COLORS = {
-  0: '#4F5A66',
-  1: '#A6323B',
-  2: '#536B80',
-  3: '#B67B1E'
+  0: '#4A7BB7',
+  1: '#E05A47',
+  2: '#3B7DD8',
+  3: '#D98A1F'
+};
+
+const DAY_CAT_POSE = {
+  1: 'catFish',
+  2: 'catLoaf',
+  3: 'catStretch'
 };
 
 let catLineIdx = 0;
@@ -62,6 +68,7 @@ const offlineCanvas = document.getElementById('offline-canvas');
 const mapFallbackNote = document.getElementById('map-fallback-note');
 const mapModeToggle = document.getElementById('map-mode-toggle');
 const mapFitBtn = document.getElementById('map-fit-btn');
+const catWalkToggle = document.getElementById('cat-walk-toggle');
 const networkStatus = document.getElementById('network-status');
 const wechatBanner = document.getElementById('wechat-banner');
 const wechatDismiss = document.getElementById('wechat-dismiss');
@@ -205,9 +212,10 @@ function renderAllPanels(trip) {
   // 1. 全部总览
   let allHtml = buildStopCard(trip.hotel, 'all', true);
   for (const day of trip.days) {
+    const pose = DAY_CAT_POSE[day.day] || 'catSit';
     allHtml += `
       <div class="day-group-heading">
-        <h2><span class="tab-dot" style="background:${DAY_COLORS[day.day]}"></span>Day ${day.day}（${escapeHtml(day.date)} ${escapeHtml(day.weekday)}）${escapeHtml(day.title)}</h2>
+        <h2>${getPixelIcon(pose, 24)}Day ${day.day}（${escapeHtml(day.date)} ${escapeHtml(day.weekday)}）${escapeHtml(day.title)}</h2>
         <span>${escapeHtml(day.weather)}</span>
       </div>
       <div class="stop-list">
@@ -218,8 +226,8 @@ function renderAllPanels(trip) {
   allHtml += `
     <p class="data-footnote">
       坐标状态：${trip.meta.dataSource === 'amap-web-service-verified'
-        ? '已通过高德 Web 服务 API 核验，导航按钮直达精确坐标。'
-        : '免 Key 首发版本，地图展示潮州真实街区与近似参考点；点击「高德搜店」将自动按店名定位，明天接入高德 Key 后可一键升级精确导航。'}
+        ? '已通过高德 Web 服务 API 核验，地图路线为真实道路轨迹，导航按钮直达精确坐标。'
+        : '免 Key 首发版本，地图展示潮州真实街区与近似参考点；点击「高德搜店」将自动按店名定位。'}
     </p>
   `;
   panelInners.all.innerHTML = allHtml;
@@ -227,13 +235,17 @@ function renderAllPanels(trip) {
   // 2. 分日面板
   for (const day of trip.days) {
     const key = String(day.day);
+    const pose = DAY_CAT_POSE[day.day] || 'catSit';
     panelInners[key].innerHTML = `
       <div class="day-summary" style="--day-color:${DAY_COLORS[day.day]}">
-        <div class="day-summary-head">
-          <h2 class="day-summary-title">Day ${day.day}（${escapeHtml(day.date)} ${escapeHtml(day.weekday)}）· ${escapeHtml(day.title)}</h2>
-          <span class="day-summary-weather">${escapeHtml(day.weather)}</span>
+        <div class="day-summary-cat" aria-hidden="true">${getPixelIcon(pose, 40)}</div>
+        <div class="day-summary-content">
+          <div class="day-summary-head">
+            <h2 class="day-summary-title">Day ${day.day}（${escapeHtml(day.date)} ${escapeHtml(day.weekday)}）· ${escapeHtml(day.title)}</h2>
+            <span class="day-summary-weather">${escapeHtml(day.weather)}</span>
+          </div>
+          <p class="day-summary-note">${escapeHtml(day.note)}</p>
         </div>
-        <p class="day-summary-note">${escapeHtml(day.note)}</p>
       </div>
       <div class="stop-list">
         ${day.stops.map((s) => buildStopCard(s, `d${day.day}`, false)).join('')}
@@ -314,6 +326,14 @@ function syncSelectedCardStyles() {
   }
 }
 
+function syncCatWalkButton() {
+  if (!catWalkToggle) return;
+  const enabled = state.mapAdapter?.isCatWalkEnabled?.() ?? false;
+  catWalkToggle.classList.toggle('is-active', enabled);
+  catWalkToggle.setAttribute('aria-pressed', String(enabled));
+  catWalkToggle.textContent = enabled ? '蓝猫巡游中' : '让蓝猫散步';
+}
+
 function updateMapDisplay() {
   if (!state.trip) return;
   const mapDay = state.activeDay === 'info' ? 'all' : state.activeDay;
@@ -323,14 +343,17 @@ function updateMapDisplay() {
   offlineCanvas.hidden = !showOffline;
   mapFallbackNote.hidden = !showOffline;
   mapFitBtn.hidden = showOffline;
+  if (catWalkToggle) catWalkToggle.hidden = showOffline;
   mapModeToggle.setAttribute('aria-pressed', String(showOffline));
   mapModeToggle.textContent = showOffline ? '实景地图' : '离线简图';
 
   if (showOffline) {
+    state.mapAdapter?.stopCatWalk?.();
     renderOfflineSchematic(offlineCanvas, state.trip, mapDay, state.selectedId, handleSelectStop);
   } else if (state.mapAdapter) {
     state.mapAdapter.invalidateSize();
     state.mapAdapter.render(mapDay, state.selectedId);
+    syncCatWalkButton();
   }
 }
 
@@ -510,6 +533,19 @@ function registerServiceWorker() {
   });
 }
 
+function showCatSpeech(customLine) {
+  const speech = document.getElementById('cat-speech');
+  if (!speech) return;
+  clearTimeout(catSpeechTimer);
+  const line = customLine || CAT_LINES[catLineIdx % CAT_LINES.length];
+  if (!customLine) catLineIdx += 1;
+  speech.textContent = line;
+  speech.dataset.open = 'true';
+  catSpeechTimer = setTimeout(() => {
+    speech.dataset.open = 'false';
+  }, 3600);
+}
+
 async function initMap() {
   if (!navigator.onLine) {
     state.mapMode = 'offline';
@@ -521,6 +557,7 @@ async function initMap() {
     state.mapAdapter = createMapAdapter(APP_CONFIG);
     await state.mapAdapter.init(mapCanvas, state.trip, {
       onSelectStop: (id) => handleSelectStop(id, { scrollToCard: true }),
+      onCatClick: () => showCatSpeech(),
       onTileUnavailable: () => {
         state.liveMapFailed = true;
         state.mapMode = 'offline';
@@ -584,6 +621,13 @@ function bindEvents() {
     }
   });
 
+  catWalkToggle?.addEventListener('click', () => {
+    if (!state.mapAdapter?.setCatWalkEnabled) return;
+    const next = !state.mapAdapter.isCatWalkEnabled();
+    state.mapAdapter.setCatWalkEnabled(next);
+    syncCatWalkButton();
+  });
+
   window.addEventListener('online', () => {
     updateOnlineBadge();
     if (state.liveMapFailed) {
@@ -612,26 +656,16 @@ function bindEvents() {
 function mountPixelTheme() {
   const mascotSlot = document.getElementById('cat-mascot-slot');
   if (mascotSlot) {
-    mascotSlot.innerHTML = getPixelIcon('catGuardBook', 32);
+    mascotSlot.innerHTML = getPixelIcon('catGuide', 36);
   }
   for (const el of document.querySelectorAll('[data-px-icon]')) {
     const name = el.getAttribute('data-px-icon');
-    el.innerHTML = getPixelIcon(name, 16);
+    el.innerHTML = getPixelIcon(name, 22);
   }
 
   const mascotBtn = document.getElementById('cat-mascot-btn');
-  const speech = document.getElementById('cat-speech');
-  if (mascotBtn && speech) {
-    mascotBtn.addEventListener('click', () => {
-      clearTimeout(catSpeechTimer);
-      const line = CAT_LINES[catLineIdx % CAT_LINES.length];
-      catLineIdx += 1;
-      speech.textContent = line;
-      speech.dataset.open = 'true';
-      catSpeechTimer = setTimeout(() => {
-        speech.dataset.open = 'false';
-      }, 3600);
-    });
+  if (mascotBtn) {
+    mascotBtn.addEventListener('click', () => showCatSpeech());
   }
 }
 

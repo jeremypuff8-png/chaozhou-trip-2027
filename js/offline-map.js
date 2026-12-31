@@ -6,10 +6,10 @@ import { getGcj02 } from './coord.js';
 import { getPixelIcon } from './pixel-icons.js';
 
 const DAY_COLORS = {
-  0: '#4F5A66',
-  1: '#A6323B',
-  2: '#536B80',
-  3: '#B67B1E'
+  0: '#4A7BB7',
+  1: '#E05A47',
+  2: '#3B7DD8',
+  3: '#D98A1F'
 };
 
 // 韩江大致流经坐标（GCJ-02 粗略轮廓，仅作离线空间方位参照）
@@ -77,7 +77,7 @@ export function renderOfflineSchematic(container, trip, activeDay, selectedId, o
   ];
 
   // 背景与韩江参照带
-  svg.appendChild(createSvgEl('rect', { x: 0, y: 0, width, height, fill: '#ECE9E2' }));
+  svg.appendChild(createSvgEl('rect', { x: 0, y: 0, width, height, fill: '#EEF4FA' }));
 
   const riverPts = HAN_RIVER_GCJ02.map(project);
   const riverD = riverPts
@@ -87,7 +87,7 @@ export function renderOfflineSchematic(container, trip, activeDay, selectedId, o
     createSvgEl('path', {
       d: riverD,
       fill: 'none',
-      stroke: '#CBD7E2',
+      stroke: '#C5DDF2',
       'stroke-width': 26,
       'stroke-linecap': 'round',
       'stroke-linejoin': 'round'
@@ -99,7 +99,7 @@ export function renderOfflineSchematic(container, trip, activeDay, selectedId, o
   const ancientLbl = createSvgEl('text', {
     x: gcX - 18,
     y: gcY - 12,
-    fill: '#6F767E',
+    fill: '#526478',
     'font-size': 12,
     'font-weight': 600,
     'text-anchor': 'middle'
@@ -112,7 +112,7 @@ export function renderOfflineSchematic(container, trip, activeDay, selectedId, o
     const rLbl = createSvgEl('text', {
       x: riverLabelPos[0] + 20,
       y: riverLabelPos[1] + 4,
-      fill: '#536B80',
+      fill: '#3B7DD8',
       'font-size': 12,
       'font-weight': 600
     });
@@ -213,15 +213,15 @@ export function renderOfflineSchematic(container, trip, activeDay, selectedId, o
     );
 
     if (isHotel) {
-      const faceData = getPixelIcon('catFace', 20);
-      const faceMatch = faceData.match(/<svg[^>]*>([\s\S]*?)<\/svg>/);
-      if (faceMatch) {
+      const sleepData = getPixelIcon('catSleep', 24);
+      const sleepMatch = sleepData.match(/<svg[^>]*>([\s\S]*?)<\/svg>/);
+      if (sleepMatch) {
         const iconG = createSvgEl('g', {
-          transform: `translate(${x - 10}, ${y - 10}) scale(1.25)`,
+          transform: `translate(${x - 12}, ${y - 12}) scale(1.0)`,
           'shape-rendering': 'crispEdges',
           'aria-hidden': 'true'
         });
-        iconG.innerHTML = faceMatch[1];
+        iconG.innerHTML = sleepMatch[1];
         g.appendChild(iconG);
       }
     } else {
@@ -248,12 +248,12 @@ export function renderOfflineSchematic(container, trip, activeDay, selectedId, o
       const lbl = createSvgEl('text', {
         x,
         y: ly,
-        fill: '#1E201D',
+        fill: '#1E2A38',
         'font-size': 12,
         'font-weight': isSelected || isHotel ? 700 : 500,
         'text-anchor': 'middle',
         paintOrder: 'stroke',
-        stroke: '#F0EDE6',
+        stroke: '#EEF4FA',
         'stroke-width': 4
       });
       lbl.textContent = stop.shortTitle || stop.title;
@@ -270,12 +270,12 @@ export function renderOfflineSchematic(container, trip, activeDay, selectedId, o
     svg.appendChild(g);
   }
 
-  // 右下角比例与像素蓝猫陪看提示
-  const loafData = getPixelIcon('catLoaf', 28);
+  // 左下角全身趴趴蓝猫陪看
+  const loafData = getPixelIcon('catLoaf', 24);
   const loafMatch = loafData.match(/<svg[^>]*>([\s\S]*?)<\/svg>/);
   if (loafMatch) {
     const catG = createSvgEl('g', {
-      transform: `translate(18, ${height - 44}) scale(2.1)`,
+      transform: `translate(16, ${height - 54}) scale(1.75)`,
       'shape-rendering': 'crispEdges',
       'aria-hidden': 'true'
     });
@@ -283,19 +283,19 @@ export function renderOfflineSchematic(container, trip, activeDay, selectedId, o
     svg.appendChild(catG);
   }
   const catLbl = createSvgEl('text', {
-    x: 52,
-    y: height - 16,
-    fill: '#5B626A',
+    x: 62,
+    y: height - 18,
+    fill: '#526478',
     'font-size': 11.5,
-    'font-weight': 500
+    'font-weight': 600
   });
   catLbl.textContent = '蓝猫陪看离线图';
   svg.appendChild(catLbl);
 
   const hint = createSvgEl('text', {
     x: width - 16,
-    y: height - 14,
-    fill: '#5B626A',
+    y: height - 16,
+    fill: '#526478',
     'font-size': 12,
     'text-anchor': 'end'
   });

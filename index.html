@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#536B80" />
-  <meta name="description" content="2027 元旦潮州 3 日自驾慢游路线导览（英短蓝猫像素主题）：交互式高德底图、一键跳转高德导航、候补店铺清单与离线查看，免登录直接使用。" />
-  <title>潮州 3 日慢游路线导览（1/1–1/3）· 蓝猫陪伴版</title>
+  <meta name="theme-color" content="#4A7BB7" />
+  <meta name="description" content="2027 元旦潮州 3 日自驾慢游路线导览（奶油云朵蓝 · 像素蓝猫版）：高德官方核验路线、地图巡游小蓝猫、一键高德导航与离线查看，免登录直接使用。" />
+  <title>潮州 3 日慢游路线导览（1/1–1/3）· 蓝猫漫游版</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
   <link rel="apple-touch-icon" href="./icons/icon.svg" />
@@ -38,11 +38,11 @@
 
       <div class="tablist" role="tablist" aria-label="行程日期切换" id="day-tablist">
         <button type="button" class="tab-btn" role="tab" id="tab-all" data-day="all" aria-selected="true" tabindex="0">
-          <span class="tab-icon" data-px-icon="catFace" aria-hidden="true"></span>
+          <span class="tab-icon" data-px-icon="catSit" aria-hidden="true"></span>
           <span>全部</span>
         </button>
         <button type="button" class="tab-btn" role="tab" id="tab-1" data-day="1" aria-selected="false" tabindex="-1">
-          <span class="tab-icon" data-px-icon="paw" aria-hidden="true"></span>
+          <span class="tab-icon" data-px-icon="catFish" aria-hidden="true"></span>
           <span>Day 1</span>
           <span class="tab-date">1/1 牛肉锅</span>
         </button>
@@ -52,12 +52,12 @@
           <span class="tab-date">1/2 卤水锅</span>
         </button>
         <button type="button" class="tab-btn" role="tab" id="tab-3" data-day="3" aria-selected="false" tabindex="-1">
-          <span class="tab-icon" data-px-icon="fish" aria-hidden="true"></span>
+          <span class="tab-icon" data-px-icon="catStretch" aria-hidden="true"></span>
           <span>Day 3</span>
           <span class="tab-date">1/3 返程</span>
         </button>
         <button type="button" class="tab-btn" role="tab" id="tab-info" data-day="info" aria-selected="false" tabindex="-1">
-          <span class="tab-icon" data-px-icon="redBook" aria-hidden="true"></span>
+          <span class="tab-icon" data-px-icon="catGuide" aria-hidden="true"></span>
           <span>出行贴士</span>
         </button>
       </div>
@@ -76,11 +76,16 @@
       <div id="map-canvas" class="map-canvas"></div>
       <div id="offline-canvas" class="offline-canvas" hidden></div>
       <div id="map-fallback-note" class="map-fallback-note" hidden>当前展示离线方位简图</div>
-      <button type="button" class="map-fit-btn" id="map-fit-btn">重置视野</button>
+      <div class="map-top-controls" id="map-top-controls">
+        <button type="button" class="map-ctrl-btn is-active" id="cat-walk-toggle" aria-pressed="true">
+          蓝猫巡游中
+        </button>
+        <button type="button" class="map-ctrl-btn" id="map-fit-btn">重置视野</button>
+      </div>
       <div class="map-legend" aria-hidden="true">
-        <span class="legend-item"><span class="legend-line" style="border-top-color:#A6323B"></span>D1</span>
-        <span class="legend-item"><span class="legend-line" style="border-top-color:#536B80"></span>D2</span>
-        <span class="legend-item"><span class="legend-line" style="border-top-color:#B67B1E"></span>D3</span>
+        <span class="legend-item"><span class="legend-line" style="border-top-color:#E05A47"></span>D1</span>
+        <span class="legend-item"><span class="legend-line" style="border-top-color:#3B7DD8"></span>D2</span>
+        <span class="legend-item"><span class="legend-line" style="border-top-color:#D98A1F"></span>D3</span>
         <span class="legend-item"><span class="legend-line is-walk"></span>步行</span>
       </div>
     </section>
