@@ -34,17 +34,21 @@ async function fetchJson(url) {
 }
 
 async function lookupPoi(keyword, city = '潮州市') {
-  const url = `https://restapi.amap.com/v5/place/text?key=${encodeURIComponent(KEY)}&keywords=${encodeURIComponent(keyword)}&region=${encodeURIComponent(city)}&city_limit=true&page_size=1`;
+  const url = `https://restapi.amap.com/v5/place/text?key=${encodeURIComponent(KEY)}&keywords=${encodeURIComponent(keyword)}&region=${encodeURIComponent(city)}&city_limit=true&page_size=1&show_fields=business`;
   const data = await fetchJson(url);
   if (data.status !== '1' || !data.pois?.length) return null;
   const poi = data.pois[0];
   const [lng, lat] = poi.location.split(',').map(Number);
+  const b = poi.business || {};
   return {
     lng,
     lat,
     address: poi.address || '',
     name: poi.name || '',
-    id: poi.id || ''
+    id: poi.id || '',
+    hours: b.opentime_today || '',
+    hoursWeek: b.opentime_week || '',
+    tel: b.tel || ''
   };
 }
 
@@ -77,7 +81,7 @@ async function main() {
   const trip = JSON.parse(await fs.readFile(TRIP_PATH, 'utf8'));
   const city = trip.meta?.city || '潮州市';
 
-  // 1. 核验酒店与各站点坐标
+  // 1. 核验酒店与各站点坐标及营业时间
   const targets = [trip.hotel, ...trip.days.flatMap((d) => d.stops)];
   for (const stop of targets) {
     if (!stop) continue;
@@ -91,7 +95,9 @@ async function main() {
         matchedName: poi.name
       };
       if (poi.address && !stop.address) stop.address = poi.address;
-      console.log(`✓ ${stop.title} -> ${poi.name} [${poi.lng}, ${poi.lat}]`);
+      if (poi.hours) stop.hours = poi.hours;
+      if (poi.tel) stop.tel = poi.tel;
+      console.log(`✓ ${stop.title} -> ${poi.name} [${poi.lng}, ${poi.lat}] | 营业: ${poi.hours || '未知'}`);
     } else {
       console.warn(`! 未匹配到精确 POI：${stop.title}（保留原坐标）`);
     }

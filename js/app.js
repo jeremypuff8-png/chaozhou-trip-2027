@@ -192,6 +192,13 @@ function buildStopCard(stop, scopeKey, isHotel = false) {
         <span class="sr-only" id="${addrId}">${escapeHtml(copySource)}</span>
       </div>
 
+      ${stop.hours || stop.tel ? `
+        <div class="stop-hours-row">
+          ${stop.hours ? `<span class="stop-hours">营业：${escapeHtml(stop.hours)}</span>` : ''}
+          ${stop.tel ? `<a class="stop-tel" href="tel:${escapeHtml(stop.tel.split(';')[0])}">电话 ${escapeHtml(stop.tel.split(';')[0])}</a>` : ''}
+        </div>
+      ` : ''}
+
       ${legText ? `<div class="stop-leg">${escapeHtml(legText)}</div>` : ''}
       <p class="stop-summary">${escapeHtml(stop.summary || '')}</p>
       ${tipsHtml ? `<div class="stop-tags">${tipsHtml}</div>` : ''}

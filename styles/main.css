@@ -861,6 +861,32 @@ a {
   word-break: break-word;
 }
 
+.stop-hours-row {
+  margin-top: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.stop-hours {
+  color: #266a5e;
+  font-weight: 600;
+}
+
+.stop-tel {
+  color: var(--day-0);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.stop-tel:hover {
+  text-decoration: underline;
+}
+
 .stop-summary {
   margin: 8px 0 0;
   font-size: 0.875rem;
